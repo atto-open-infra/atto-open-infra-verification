@@ -1,0 +1,12 @@
+name: Fabric bounded migration safety
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  explore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustc --edition 2021 -D warnings --test models/fabric_epochs.rs -o "$RUNNER_TEMP/epochs"
+      - run: '"$RUNNER_TEMP/epochs" --nocapture'
